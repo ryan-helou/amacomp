@@ -1,4 +1,4 @@
-import { seasonFor } from "./season";
+import { seasonByNumber } from "./season";
 import type { DayKey } from "./dates";
 
 /**
@@ -17,8 +17,11 @@ export const LEFT_FROM_SEASON: Record<string, number> = { Jonah: 2 };
 export function isLeftIn(name: string, rangeEnd: DayKey, seasonStart: DayKey): boolean {
   const from = LEFT_FROM_SEASON[name];
   if (from === undefined) return false;
-  const season = seasonFor(rangeEnd, seasonStart);
-  return season !== null && season.number >= from;
+  // Compare against the day that season opens — never ask which season the
+  // window's end falls in. The Board's "All" window ends on 9999-12-31, and
+  // walking out to that season took seconds per row: Ryan, 2026-11-29, "when
+  // i click all … it freezes".
+  return rangeEnd >= seasonByNumber(from, seasonStart).start;
 }
 
 /** The classes that grey a row out. */
