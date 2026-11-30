@@ -1,4 +1,4 @@
-import { excuseFlagSvg } from "./flags";
+import { excuseEmoji, excuseFlagSvg } from "./flags";
 import { flagFor } from "./away";
 
 let failed = 0;
@@ -18,6 +18,11 @@ console.log("\nthe little flag beside Excused");
   check("no country, no flag", excuseFlagSvg("sick"), null);
   check("no note, no flag", excuseFlagSvg(null), null);
 }
+
+console.log("\nan emoji in the note shows beside Excused");
+check("a heart", excuseEmoji("Injured ❤️"), "❤️");
+check("no emoji, nothing", excuseEmoji("Injured"), null);
+check("a country still wins", excuseFlagSvg("China ❤️")?.label, "China");
 
 if (failed) { console.error(`\n${failed} failing.`); process.exit(1); }
 console.log("\nAll excuse-flag tests passed.");

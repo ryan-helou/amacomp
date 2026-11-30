@@ -194,6 +194,17 @@ const CHINA_ART =
  * only, NOT the away-week treatment that paints the whole row (lib/away).
  * Matches China, or any shop flag named in the note.
  */
+/**
+ * An emoji written into the excuse note, shown as-is beside "Excused" when the
+ * note names no country. Ryan, 2026-11-30: Phil is injured — "put excempt with a
+ * heart emoji".
+ */
+export function excuseEmoji(note: string | null): string | null {
+  if (!note) return null;
+  const m = note.match(/\p{Extended_Pictographic}(\uFE0F)?/u);
+  return m ? m[0] : null;
+}
+
 export function excuseFlagSvg(note: string | null): { label: string; svg: string } | null {
   if (!note) return null;
   const wrap = (art: string) =>

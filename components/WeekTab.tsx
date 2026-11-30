@@ -15,7 +15,7 @@ import {
 } from "@/lib/dates";
 import { SPORT_UNIT, isGrant, isExcuse, type Activity } from "@/lib/types";
 import { toGo } from "@/lib/togo";
-import { excuseFlagSvg } from "@/lib/flags";
+import { excuseEmoji, excuseFlagSvg } from "@/lib/flags";
 import { flagInk, flagWash } from "@/lib/away";
 import { laneFor, useFigures } from "./AthleteFigure";
 import { MAX_SCORING_GYM_PER_DAY } from "@/lib/validate";
@@ -495,6 +495,10 @@ export function WeekTab({
                             className="ml-1.5 inline-block h-[0.6875rem] w-4 overflow-hidden rounded-[2px] align-[-1px] ring-1 ring-black/10 [&>svg]:h-full [&>svg]:w-full"
                             dangerouslySetInnerHTML={{ __html: tag.svg }}
                           />
+                        ) : excuseEmoji(note) ? (
+                          <span className="ml-1 normal-case tracking-normal" aria-hidden>
+                            {excuseEmoji(note)}
+                          </span>
                         ) : null;
                       })()}
                     </span>
