@@ -1,4 +1,4 @@
-import { isLeftIn } from "./left";
+import { isLeftIn, potluckHost } from "./left";
 
 let failed = 0;
 function check(what: string, got: unknown, want: unknown) {
@@ -20,6 +20,15 @@ console.log("\nthe All window doesn't freeze the Board");
   const ms = performance.now() - t;
   check(`24 rows on All take under 20 ms (took ${ms.toFixed(1)} ms)`, ms < 20, true);
   check("…and Jonah is still greyed on All", isLeftIn("Jonah", "9999-12-31", K), true);
+}
+
+console.log("\nsomeone out for the season doesn't host its potluck");
+{
+  const row = (name: string, points: number) => ({ athlete: { name }, points });
+  const s2 = [row("Dav", 1278), row("George", 846), row("Alberto", 845), row("Jonah", 652)];
+  check("Season 2: Alberto, not Jonah", potluckHost(s2, 2)?.athlete.name, "Alberto");
+  check("Season 1: Jonah still could have", potluckHost([row("Ryan", 1583), row("Jonah", 913)], 1)?.athlete.name, "Jonah");
+  check("nobody who scored 0", potluckHost([row("Dav", 10), row("Jona", 5), row("George", 0)], 2)?.athlete.name, "Jona");
 }
 
 if (failed) { console.error(`\n${failed} failing.`); process.exit(1); }

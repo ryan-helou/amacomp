@@ -1,5 +1,6 @@
 "use client";
 
+import { potluckHost } from "@/lib/left";
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { fmtPoints, type Standing } from "@/lib/scoring";
 import type { SeasonMoment as Moment } from "@/lib/seasonMoment";
@@ -587,7 +588,8 @@ export function SeasonMoment({
   // champion
   const scored = table.filter((s) => s.points > 0);
   const champ = scored[0];
-  const last = scored.length > 1 ? scored[scored.length - 1] : null;
+  // Anyone out for the season (lib/left) can't be made to host its potluck.
+  const last = potluckHost(table, season.number);
   const me = table.find((s) => s.athlete.id === meId);
   const iWon = !!champ && champ.athlete.id === meId;
   const iHost = !!last && last.athlete.id === meId && !iWon;

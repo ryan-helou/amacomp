@@ -26,3 +26,22 @@ export function isLeftIn(name: string, rangeEnd: DayKey, seasonStart: DayKey): b
 
 /** The classes that grey a row out. */
 export const LEFT_ROW = "opacity-40 grayscale";
+
+/** Whether he was out for season `n` (so not in its final reckoning). */
+export function isOutForSeason(name: string, n: number): boolean {
+  const from = LEFT_FROM_SEASON[name];
+  return from !== undefined && n >= from;
+}
+
+/**
+ * Who hosts a season's potluck: the last athlete on the table who scored,
+ * skipping anyone out for that season. Ryan, 2026-12-05: "no it wont be jonah
+ * hes out for the season". Null when fewer than two scored.
+ */
+export function potluckHost<T extends { athlete: { name: string }; points: number }>(
+  table: T[],
+  seasonNumber: number,
+): T | null {
+  const scored = table.filter((s) => s.points > 0 && !isOutForSeason(s.athlete.name, seasonNumber));
+  return scored.length > 1 ? scored[scored.length - 1] : null;
+}
