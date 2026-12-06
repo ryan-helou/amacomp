@@ -35,16 +35,12 @@ export function PixelAvatar({
   flat?: boolean;
   className?: string;
 }) {
-  // At Christmas every figure wears the Santa hat (lib/festive) — over
-  // whatever he bought for his head, which comes back on Jan 7.
+  // At Christmas every figure wears the Santa hat (lib/festive), drawn last,
+  // over whatever he has on his head — helmet, aero helmet, crown and all.
   const { on: festive } = useFestive();
-  const dressed = useMemo(
-    () => (festive ? { ...loadout, head: { item: SANTA_HAT } } : loadout),
-    [festive, loadout],
-  );
   const svg = useMemo(
-    () => avatarSvg(dressed, { view, crop: bust ? "bust" : "full", gilded }),
-    [dressed, view, bust, gilded],
+    () => avatarSvg(loadout, { view, crop: bust ? "bust" : "full", gilded, topper: festive ? SANTA_HAT : undefined }),
+    [loadout, view, bust, gilded, festive],
   );
 
   // The champion's glow. Ryan, 2026-10-07: "just add a gold glow around me."

@@ -505,11 +505,18 @@ function bodyChunks(
  */
 export function avatarSvg(
   loadout: Loadout,
-  { view = "front", crop = "full", gilded = false }: {
+  { view = "front", crop = "full", gilded = false, topper }: {
     view?: "front" | "back";
     crop?: "full" | "bust";
     /** The reigning champion, drawn with a gold edge. See GILT. */
     gilded?: boolean;
+    /**
+     * An item drawn last, over everything he's wearing — helmet, visor, the
+     * champion's crown. The Santa hat at Christmas (lib/festive): Ryan,
+     * 2026-11-28, "add the hat on top of everything even if they got an aero
+     * helmet or anything". His own head item stays on underneath.
+     */
+    topper?: string;
   } = {},
 ): string {
   const { W, H } = DATA;
@@ -576,6 +583,12 @@ export function avatarSvg(
     }
     paint(sheet.rows, sheet.res, sheet.x0, sheet.y0, item.colour, item.accent,
       view === "back", zone);
+  }
+
+  const top = topper && loadout.head?.item !== topper ? AVATAR_ITEM_BY_ID.get(topper) : undefined;
+  const topSheet = top?.sprite ? DATA.g[(view === "back" && top.spriteBack) || top.sprite] : undefined;
+  if (top && topSheet && wanted(top.slot)) {
+    paint(topSheet.rows, topSheet.res, topSheet.x0, topSheet.y0, top.colour, top.accent, view === "back", "upper");
   }
 
   let upperOut = body.upper, lowerOut = body.lower;

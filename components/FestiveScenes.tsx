@@ -260,56 +260,91 @@ export function FestiveSky() {
 }
 
 /**
- * A forest behind the whole app: two rows of pines along the bottom of the
- * screen — a far, faint one and a near one with snow on its branches and a few
- * lit — and two tall ones standing at the edges. Fixed, below every card
- * (the tiles are glass, so it shows through them softly), never takes a tap.
+ * A forest behind the whole app (Ryan, 2026-11-28: "making the trees in the
+ * background a bit more hd"). Three depths of real pines — five scalloped
+ * tiers each, lit from the left with a shaded right side, snow lying on every
+ * tier — a far row hazy in the distance, a middle row, and a near row with a
+ * few lit baubles; plus two tall ones standing at the edges. Fixed, below
+ * every card (the tiles are glass, so it shows through them softly), never
+ * takes a tap. Colours come from the --forest-* tokens so both palettes work.
  */
-function pine(x: number, base: number, h: number, fill: string, snow?: string) {
-  const w = h * 0.62;
-  const t = base - h;
-  const tiers = [0.0, 0.3, 0.55];
-  return (
-    <g key={`${x}-${base}-${h}`}>
-      <rect x={x - h * 0.04} y={base - h * 0.12} width={h * 0.08} height={h * 0.12} fill={fill} />
-      {tiers.map((f, i) => {
-        const top = t + h * f;
-        const bw = (w / 2) * (0.6 + f * 0.75);
-        const bot = top + h * 0.48;
-        return (
-          <g key={i}>
-            <path d={`M${x} ${top} L${x + bw} ${bot} L${x - bw} ${bot} Z`} fill={fill} />
-            {snow && <path d={`M${x} ${top} L${x + bw * 0.42} ${top + h * 0.2} Q${x} ${top + h * 0.15} ${x - bw * 0.42} ${top + h * 0.2} Z`} fill={snow} />}
-          </g>
-        );
-      })}
-    </g>
-  );
+type Depth = "far" | "mid" | "near";
+
+function hdPine(key: string, x: number, base: number, h: number, depth: Depth, tiers = 5) {
+  const top = base - h;
+  const trunkH = h * 0.08;
+  const body = h - trunkH;
+  const out: React.ReactNode[] = [
+    <rect key="t" x={x - h * 0.035} y={base - trunkH - 1} width={h * 0.07} height={trunkH + 1} fill={`var(--forest-trunk)`} />,
+  ];
+  for (let i = 0; i < tiers; i++) {
+    const t0 = top + body * (i / tiers) * 0.78;
+    const t1 = top + body * ((i + 1) / tiers);
+    const w = h * 0.34 * (0.3 + (0.7 * (i + 1)) / tiers);
+    const k = 6 + i * 2;
+    const sag = (t1 - t0) * 0.09;
+    const bottom: string[] = [];
+    for (let j = k; j >= 0; j--) {
+      const bx = x - w + (2 * w * j) / k;
+      bottom.push(`${bx.toFixed(1)} ${(t1 + (j % 2 ? sag : 0)).toFixed(1)}`);
+    }
+    const tier = `M${x} ${t0.toFixed(1)} L${(x + w).toFixed(1)} ${t1.toFixed(1)} L${bottom.join(" L")} Z`;
+    // The shaded half: from the trunk line to the right edge.
+    const shade = `M${x} ${t0.toFixed(1)} L${(x + w).toFixed(1)} ${t1.toFixed(1)} L${x} ${(t1 + sag).toFixed(1)} Z`;
+    // Snow along the top of the tier, heavier on the lit side.
+    const sw = w * 0.62;
+    const sy = t0 + (t1 - t0) * 0.42;
+    const snow =
+      `M${x} ${t0.toFixed(1)} L${(x + sw * 0.85).toFixed(1)} ${(sy - 0.6).toFixed(1)} ` +
+      `Q${(x + sw * 0.45).toFixed(1)} ${(sy + (t1 - t0) * 0.08).toFixed(1)} ${x} ${(sy - (t1 - t0) * 0.06).toFixed(1)} ` +
+      `Q${(x - sw * 0.5).toFixed(1)} ${(sy + (t1 - t0) * 0.14).toFixed(1)} ${(x - sw).toFixed(1)} ${(sy + 0.4).toFixed(1)} Z`;
+    out.push(
+      <g key={i}>
+        <path d={tier} fill={`var(--forest-${depth})`} />
+        <path d={shade} fill={`var(--forest-${depth}-shade)`} />
+        <path d={snow} fill="var(--forest-snow)" opacity={depth === "far" ? 0.55 : depth === "mid" ? 0.75 : 0.9} />
+      </g>,
+    );
+  }
+  return <g key={key}>{out}</g>;
 }
 
+const FAR = [6, 30, 58, 84, 112, 140, 166, 192, 222, 250, 276, 302, 330, 356, 384];
+const MID = [-4, 44, 90, 132, 178, 226, 270, 314, 362, 404];
+const NEAR = [-10, 34, 82, 320, 366, 412];
+const NEAR_LIGHTS: [number, number, string][] = [
+  [30, 222, RED], [40, 240, GOLD], [24, 250, "#6fc3ff"], [86, 230, GOLD], [76, 246, RED],
+  [316, 232, RED], [328, 216, GOLD], [362, 238, "#6fc3ff"], [372, 222, RED], [358, 252, GOLD],
+];
+
 export function BackgroundForest() {
-  const far = [10, 46, 78, 118, 150, 196, 232, 268, 304, 344, 382];
-  const near = [-6, 40, 96, 300, 352, 404];
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden">
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" className="xmas-forest absolute inset-x-0 bottom-0 h-[42vh] w-full">
-        <path d="M0 300 L0 236 Q100 214 200 226 Q300 212 400 232 L400 300 Z" fill="var(--forest-far)" opacity="0.7" />
-        {far.map((x, i) => pine(x, 240 + (i % 3) * 4, 52 + ((i * 17) % 26), "var(--forest-far)"))}
-        <path d="M0 300 L0 262 Q120 246 200 256 Q300 244 400 258 L400 300 Z" fill="var(--forest-near)" />
-        {near.map((x, i) => pine(x, 268 + (i % 2) * 6, 92 + ((i * 23) % 30), "var(--forest-near)", "var(--forest-snow)"))}
-        {/* A few lights on the near trees. */}
-        {[[40, 236, RED], [52, 214, GOLD], [96, 226, "#6fc3ff"], [306, 232, GOLD], [296, 212, RED], [352, 222, RED], [362, 244, GOLD]].map(
-          ([x, y, c], i) => (
-            <circle key={i} cx={x as number} cy={y as number} r="2.2" fill={c as string} className="xmas-bulb" style={{ animationDelay: `${i * 0.37}s` }} />
-          ),
-        )}
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" className="xmas-forest absolute inset-x-0 bottom-0 h-[46vh] w-full">
+        {/* Far hills and the far row, hazy. */}
+        <path d="M0 300 L0 214 Q60 196 130 206 Q210 190 280 204 Q340 194 400 208 L400 300 Z" fill="var(--forest-far)" />
+        {FAR.map((x, i) => hdPine(`f${i}`, x, 222 + (i % 3) * 3, 44 + ((i * 17) % 22), "far", 4))}
+        {/* The middle row on its own snowy rise. */}
+        <path d="M0 300 L0 238 Q90 222 190 232 Q290 220 400 236 L400 300 Z" fill="var(--forest-mid)" />
+        <path d="M0 238 Q90 222 190 232 Q290 220 400 236" fill="none" stroke="var(--forest-snow)" strokeOpacity="0.5" strokeWidth="1.4" />
+        {MID.map((x, i) => hdPine(`m${i}`, x, 246 + (i % 2) * 5, 70 + ((i * 23) % 26), "mid"))}
+        {/* The near row, biggest, with lights. */}
+        <path d="M0 300 L0 266 Q110 252 200 260 Q300 250 400 264 L400 300 Z" fill="var(--forest-near)" />
+        <path d="M0 266 Q110 252 200 260 Q300 250 400 264" fill="none" stroke="var(--forest-snow)" strokeOpacity="0.7" strokeWidth="2" />
+        {NEAR.map((x, i) => hdPine(`n${i}`, x, 276 + (i % 2) * 6, 112 + ((i * 29) % 34), "near", 6))}
+        {NEAR_LIGHTS.map(([x, y, c], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r="5" fill={c} opacity="0.22" />
+            <circle cx={x} cy={y} r="2.2" fill={c} className="xmas-bulb" style={{ animationDelay: `${i * 0.37}s` }} />
+          </g>
+        ))}
       </svg>
-      {/* Tall pines at the edges, halfway up, very faint. */}
-      <svg viewBox="0 0 100 200" className="absolute -left-10 top-[28%] h-[34vh] w-[17vh] opacity-60">
-        {pine(50, 200, 190, "var(--forest-far)")}
+      {/* Tall pines at the edges, halfway up, faint. */}
+      <svg viewBox="0 0 100 200" className="absolute -left-12 top-[26%] h-[36vh] w-[18vh] opacity-70">
+        {hdPine("l", 50, 200, 196, "far", 6)}
       </svg>
-      <svg viewBox="0 0 100 200" className="absolute -right-12 top-[12%] h-[30vh] w-[15vh] opacity-50">
-        {pine(50, 200, 190, "var(--forest-far)")}
+      <svg viewBox="0 0 100 200" className="absolute -right-14 top-[10%] h-[32vh] w-[16vh] opacity-60">
+        {hdPine("r", 50, 200, 196, "far", 6)}
       </svg>
     </div>
   );

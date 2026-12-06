@@ -909,16 +909,27 @@ input[type="number"] {
   .xmas-star, .xmas-star-pulse { animation: none; }
 }
 
-/* The background forest (components/FestiveScenes BackgroundForest). */
+/* The background forest (components/FestiveScenes BackgroundForest): three
+   depths, each with a lit and a shaded side. */
 :root[data-festive="xmas"] {
-  --forest-far: rgb(31 122 69 / 0.16);
-  --forest-near: rgb(24 95 54 / 0.32);
-  --forest-snow: rgb(255 255 255 / 0.75);
+  --forest-far: rgb(47 140 86 / 0.14);
+  --forest-far-shade: rgb(20 80 45 / 0.10);
+  --forest-mid: rgb(36 120 70 / 0.24);
+  --forest-mid-shade: rgb(16 70 38 / 0.16);
+  --forest-near: rgb(30 110 62 / 0.38);
+  --forest-near-shade: rgb(12 60 32 / 0.26);
+  --forest-snow: rgb(255 255 255 / 0.95);
+  --forest-trunk: rgb(90 60 35 / 0.35);
 }
 :root[data-festive="xmas"][data-palette="dark"] {
-  --forest-far: rgb(47 191 106 / 0.09);
-  --forest-near: rgb(31 122 69 / 0.32);
-  --forest-snow: rgb(235 245 240 / 0.35);
+  --forest-far: rgb(60 170 105 / 0.08);
+  --forest-far-shade: rgb(0 0 0 / 0.10);
+  --forest-mid: rgb(40 140 80 / 0.16);
+  --forest-mid-shade: rgb(0 0 0 / 0.16);
+  --forest-near: rgb(32 125 70 / 0.34);
+  --forest-near-shade: rgb(0 0 0 / 0.22);
+  --forest-snow: rgb(235 245 240 / 0.42);
+  --forest-trunk: rgb(80 50 30 / 0.5);
 }
 .xmas-bulb { animation: xmas-twinkle 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .xmas-bulb { animation: none; } }
