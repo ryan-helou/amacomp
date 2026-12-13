@@ -31,5 +31,17 @@ console.log("\nsomeone out for the season doesn't host its potluck");
   check("nobody who scored 0", potluckHost([row("Dav", 10), row("Jona", 5), row("George", 0)], 2)?.athlete.name, "Jona");
 }
 
+console.log("\nJamal is out for Season 3 only");
+{
+  check("S2 week: not greyed", isLeftIn("Jamal", "2026-11-15", K), false);
+  check("S3 week: greyed", isLeftIn("Jamal", "2026-12-13", K), true);
+  check("S3 season window: greyed", isLeftIn("Jamal", "2027-01-31", K), true);
+  check("S4 week: back to normal", isLeftIn("Jamal", "2027-02-14", K), false);
+  check("Jonah is still out in S4", isLeftIn("Jonah", "2027-02-14", K), true);
+  const row = (name: string, points: number) => ({ athlete: { name }, points });
+  check("S3 potluck skips Jamal", potluckHost([row("Dav", 300), row("George", 120), row("Jamal", 18)], 3)?.athlete.name, "George");
+  check("S4 potluck could be Jamal", potluckHost([row("Dav", 300), row("Jamal", 18)], 4)?.athlete.name, "Jamal");
+}
+
 if (failed) { console.error(`\n${failed} failing.`); process.exit(1); }
 console.log("\nAll left tests passed.");

@@ -9,19 +9,28 @@ import type { DayKey } from "./dates";
  * main week list make him greyed". So he stays on every list, scored as
  * before, just drawn greyed in any window that reaches into that season.
  *
+ * Ryan, 2026-12-12: Jamal hurt his knee — "for season 3 hes out". Out for ONE
+ * season, so his entry has an end: greyed in Season 3's windows, normal again
+ * from Season 4.
+ *
  * Keyed by EXACT name, like TRIPS in lib/away — Jona and Jonah are two people.
+ * `to` is the last season he's out for; no `to` means for good.
  */
-export const LEFT_FROM_SEASON: Record<string, number> = { Jonah: 2 };
+export const OUT: Record<string, { from: number; to?: number }> = {
+  Jonah: { from: 2 },
+  Jamal: { from: 3, to: 3 },
+};
 
 /** Whether to grey this athlete in a window ending on `rangeEnd`. */
 export function isLeftIn(name: string, rangeEnd: DayKey, seasonStart: DayKey): boolean {
-  const from = LEFT_FROM_SEASON[name];
-  if (from === undefined) return false;
-  // Compare against the day that season opens — never ask which season the
-  // window's end falls in. The Board's "All" window ends on 9999-12-31, and
-  // walking out to that season took seconds per row: Ryan, 2026-11-29, "when
-  // i click all … it freezes".
-  return rangeEnd >= seasonByNumber(from, seasonStart).start;
+  const out = OUT[name];
+  if (!out) return false;
+  // Compare against the days those seasons open and close — never ask which
+  // season the window's end falls in. The Board's "All" window ends on
+  // 9999-12-31, and walking out to that season took seconds per row: Ryan,
+  // 2026-11-29, "when i click all … it freezes".
+  if (rangeEnd < seasonByNumber(out.from, seasonStart).start) return false;
+  return out.to === undefined || rangeEnd <= seasonByNumber(out.to, seasonStart).end;
 }
 
 /** The classes that grey a row out. */
@@ -29,8 +38,8 @@ export const LEFT_ROW = "opacity-40 grayscale";
 
 /** Whether he was out for season `n` (so not in its final reckoning). */
 export function isOutForSeason(name: string, n: number): boolean {
-  const from = LEFT_FROM_SEASON[name];
-  return from !== undefined && n >= from;
+  const out = OUT[name];
+  return !!out && n >= out.from && (out.to === undefined || n <= out.to);
 }
 
 /**
