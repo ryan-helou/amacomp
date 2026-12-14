@@ -10,7 +10,7 @@ const K = "2026-08-03";
 console.log("\nan athlete who left is greyed from his season on");
 check("Jonah in Season 1 is not greyed", isLeftIn("Jonah", "2026-09-20", K), false);
 check("Jonah in Season 2 is greyed", isLeftIn("Jonah", "2026-11-15", K), true);
-check("Jonah in Season 3 is greyed", isLeftIn("Jonah", "2026-12-20", K), true);
+check("Jonah in Season 3 is back (out for S2 only)", isLeftIn("Jonah", "2026-12-20", K), false);
 check("Jona is someone else", isLeftIn("Jona", "2026-11-15", K), false);
 console.log("\nthe All window doesn't freeze the Board");
 {
@@ -19,7 +19,7 @@ console.log("\nthe All window doesn't freeze the Board");
   for (let i = 0; i < 24; i++) isLeftIn("Jonah", "9999-12-31", K);
   const ms = performance.now() - t;
   check(`24 rows on All take under 20 ms (took ${ms.toFixed(1)} ms)`, ms < 20, true);
-  check("…and Jonah is still greyed on All", isLeftIn("Jonah", "9999-12-31", K), true);
+  check("…and Jonah, back since S3, isn't greyed on All", isLeftIn("Jonah", "9999-12-31", K), false);
 }
 
 console.log("\nsomeone out for the season doesn't host its potluck");
@@ -37,7 +37,8 @@ console.log("\nJamal is out for Season 3 only");
   check("S3 week: greyed", isLeftIn("Jamal", "2026-12-13", K), true);
   check("S3 season window: greyed", isLeftIn("Jamal", "2027-01-31", K), true);
   check("S4 week: back to normal", isLeftIn("Jamal", "2027-02-14", K), false);
-  check("Jonah is still out in S4", isLeftIn("Jonah", "2027-02-14", K), true);
+  check("Jonah is back in S3", isLeftIn("Jonah", "2026-12-20", K), false);
+  check("…and still greyed looking back at S2", isLeftIn("Jonah", "2026-11-15", K), true);
   const row = (name: string, points: number) => ({ athlete: { name }, points });
   check("S3 potluck skips Jamal", potluckHost([row("Dav", 300), row("George", 120), row("Jamal", 18)], 3)?.athlete.name, "George");
   check("S4 potluck could be Jamal", potluckHost([row("Dav", 300), row("Jamal", 18)], 4)?.athlete.name, "Jamal");

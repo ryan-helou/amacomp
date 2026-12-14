@@ -13,11 +13,13 @@ import type { DayKey } from "./dates";
  * season, so his entry has an end: greyed in Season 3's windows, normal again
  * from Season 4.
  *
+ * Ryan, 2026-12-14: "Jonah is back" — out for Season 2 only, back in Season 3.
+ *
  * Keyed by EXACT name, like TRIPS in lib/away — Jona and Jonah are two people.
  * `to` is the last season he's out for; no `to` means for good.
  */
 export const OUT: Record<string, { from: number; to?: number }> = {
-  Jonah: { from: 2 },
+  Jonah: { from: 2, to: 2 },
   Jamal: { from: 3, to: 3 },
 };
 
