@@ -3,13 +3,15 @@
 /* eslint-disable @next/next/no-img-element -- local cutouts, next/image adds nothing here */
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import type { Sfx } from "./band";
-import { Big, Body, Bubble, Burst, Count, D, Face, Fig, Num, Play, Reveal, THEMES, man, num, u, type Name, type Pattern, type Theme } from "./kit";
+import { Ballot, Big, Body, Bubble, Burst, Count, D, Face, Fig, Num, Play, Reveal, THEMES, VOTE_MS, man, num, u, type Name, type Pattern, type Theme } from "./kit";
 
 export interface Slide {
   id: string;
   chapter: string;
   theme: Theme;
   bg: Pattern;
+  /** Makes the slide a vote: everybody picks at step 0, step 1 gives it away. */
+  answer?: Name;
   /** Extra taps on this slide before it moves on. */
   steps?: number;
   /** The sound at each step, 0 being the slide's own arrival. */
@@ -56,11 +58,64 @@ function Weeks({ name, color, ink, max }: { name: Name; color: string; ink: stri
   );
 }
 
+/** The vote is open: the time left, and how many are in. */
+function Open() {
+  const { me, votes, total } = useContext(Ballot);
+  return (
+    <div style={{ marginTop: u(4) }}>
+      <div style={{ height: u(2), background: "rgba(127,127,127,.35)" }}><div className="wr-count h-full" style={{ background: "currentColor", animationDuration: `${VOTE_MS}ms` }} /></div>
+      <Body size={4.2} mt={2} delay={0}>{me && votes[me] ? "Locked in." : "Vote now."} {Object.keys(votes).length} of {total} are in.</Body>
+    </div>
+  );
+}
+
+/** How the vote went, and how this phone is doing. */
+function Said({ answer }: { answer: Name }) {
+  const { me, votes, score } = useContext(Ballot);
+  const right = ALL.filter((v) => votes[v] === answer);
+  const mine = me ? votes[me] : undefined;
+  return (
+    <div className="wr-up" style={{ marginTop: u(3) }}>
+      <div className="wr-body flex items-center" style={{ fontSize: u(4), gap: u(1.4) }}>
+        {right.map((v) => <Face key={v} name={v} size={8} />)}<span>{right.length === 0 ? "Nobody got it." : "got it."}</span>
+      </div>
+      <p className="wr-body" style={{ fontSize: u(4), marginTop: u(1.6) }}>{!mine ? "You didn’t vote." : mine === answer ? "You did too." : `You said ${mine}.`} {score}</p>
+    </div>
+  );
+}
+
+const Results = ({ answer }: { answer: Name }) => (useContext(Ballot).on ? <Said answer={answer} /> : null);
+
+/** All eight faces, to vote with. Alone, any of them turns the card over. */
+function Pick() {
+  const { on, me, votes, cast } = useContext(Ballot);
+  const play = useContext(Play);
+  const reveal = useContext(Reveal);
+  return (
+    <>
+      <div className="grid grid-cols-4" style={{ gap: `${u(2)} ${u(2)}`, marginTop: u(4) }}>
+        {ALL.map((n) => {
+          const mine = on && !!me && votes[me] === n;
+          return (
+            <button key={n} type="button" aria-pressed={mine} className="flex flex-col items-center" style={{ gap: u(0.8), padding: `${u(1.4)} 0`, borderRadius: u(3), background: mine ? "#fff" : "transparent", color: mine ? "#11160a" : "inherit" }}
+              onClick={(e) => { e.stopPropagation(); play("pop"); if (on) cast(n); else reveal(); }}>
+              <Face name={n} size={11} /><span className="wr-body" style={{ fontSize: u(3.4) }}>{n}</span>
+            </button>
+          );
+        })}
+      </div>
+      {on && <Open />}
+    </>
+  );
+}
+
 /** Who wrote it? Tap a face. A wrong one is out; the right one gets confetti. */
 function Guess({ title, about, answer, options, step, after }: { title: string; about: string; answer: Name; options: Name[]; step: number; after: string }) {
   const play = useContext(Play);
   const [wrong, setWrong] = useState<Name[]>([]);
   const reveal = useContext(Reveal);
+  const { on, me, votes, cast } = useContext(Ballot);
+  const mine = me ? votes[me] : undefined;
   const done = step > 0;
   return (
     <>
@@ -80,10 +135,10 @@ function Guess({ title, about, answer, options, step, after }: { title: string; 
               disabled={out || done}
               onClick={(e) => {
                 e.stopPropagation();
-                if (n === answer) { reveal(); play("ding"); } else { setWrong((w) => [...w, n]); play("buzz"); }
+                if (on) { cast(n); play("pop"); } else if (n === answer) { reveal(); play("ding"); } else { setWrong((w) => [...w, n]); play("buzz"); }
               }}
               className={`flex items-center ${wrong.includes(n) ? "wr-shake" : ""}`}
-              style={{ gap: u(2.6), padding: u(2.4), borderRadius: u(12), background: done && n === answer ? "#d2ff35" : "rgba(255,255,255,.2)", color: done && n === answer ? "#11160a" : "inherit", opacity: out ? 0.28 : 1 }}
+              style={{ gap: u(2.6), padding: u(2.4), borderRadius: u(12), background: done && n === answer ? "#d2ff35" : on && !done && mine === n ? "#fff" : "rgba(255,255,255,.2)", color: (done && n === answer) || (on && !done && mine === n) ? "#11160a" : "inherit", opacity: out ? 0.28 : 1 }}
             >
               <Face name={n} size={13} />
               <span className="wr-body" style={{ fontSize: u(4.6) }}>{n}</span>
@@ -91,13 +146,17 @@ function Guess({ title, about, answer, options, step, after }: { title: string; 
           );
         })}
       </div>
-      <div style={{ minHeight: u(18) }}>{done && <Body size={4.8} delay={0}>{after}</Body>}</div>
+      <div style={{ minHeight: u(18) }}>
+        {done && <Body size={4.8} delay={0}>{after}</Body>}
+        {on && !done && <Open />}
+        {on && done && <Said answer={answer} />}
+      </div>
     </>
   );
 }
 
 const guess = (id: string, chapter: string, theme: Theme, g: Omit<Parameters<typeof Guess>[0], "step">): Slide => ({
-  id, chapter, theme, bg: "blob", steps: 1, render: (step) => <Guess {...g} step={step} />,
+  id, chapter, theme, bg: "blob", steps: 1, answer: g.answer, render: (step) => <Guess {...g} step={step} />,
 });
 
 const LANE: Record<Name, string> = {
@@ -260,14 +319,16 @@ export const SLIDES: Slide[] = [
       {s > 0 && <><Num size={42} color={THEMES.orange.ac} style={{ marginTop: u(4) }}>3rd</Num><Body size={5}>He also built the app.</Body></>}
     </>
   ) },
-  { id: "minimum", chapter: "The awards", theme: "violet", bg: "stripes", steps: 2, sfx: { 1: "roll", 2: "horn" }, render: (s) => (
+  { id: "minimum", chapter: "The awards", theme: "violet", bg: "stripes", steps: 2, answer: "George", sfx: { 1: "roll", 2: "horn" }, render: (s) => (
     <>
-      <Big size={12}>The Bare Minimum Award</Big>
-      <Body size={5}>Quota is 100. Here are eight straight weeks from one man.</Body>
+      <Big size={s > 0 ? 12 : 9.6}>The Bare Minimum Award</Big>
+      <Body size={4.7} mt={3}>Quota is 100. Here are eight straight weeks from one man.{s > 0 ? "" : " Who?"}</Body>
       <div className="grid grid-cols-4" style={{ gap: u(2.4), marginTop: u(5) }}>
         {cols("George").slice(0, 8).map((w, i) => <span key={i} className="wr-num wr-pop text-center" style={{ fontSize: u(9.5), padding: `${u(3.4)} 0`, background: "#ffffff24", borderRadius: u(2), animationDelay: `${i * 110}ms` }}>{w}</span>)}
       </div>
+      {s === 0 && <Pick />}
       {s > 0 && <div className="wr-pop flex items-center" style={{ gap: u(4), marginTop: u(5) }}><Face name="George" size={22} /><Big size={13} color={THEMES.violet.ac}>George.</Big></div>}
+      {s === 1 && <Results answer="George" />}
       {s > 1 && <><Burst /><Body size={5}>Eight quotas, eight for eight. Total points wasted: {Math.round(cols("George").slice(0, 8).reduce((t, w) => t + w - 100, 0) * 10) / 10}. That isn’t lazy. That’s precision.</Body></>}
     </>
   ) },
@@ -313,12 +374,19 @@ export const SLIDES: Slide[] = [
       {s > 0 && <><Burst /><Body size={4.9}>Two weeks out with a bad shoulder, then the biggest week in league history. Nearly a third of his season in seven days, including 102.9 km on a trainer. Three hours and fifty minutes. Indoors.</Body></>}
     </>
   ) },
-  { id: "yappers", chapter: "The finish", theme: "cream", bg: "blob", steps: 1, render: (s) => (
+  { id: "yappers", chapter: "The finish", theme: "cream", bg: "blob", steps: 2, answer: "Philippe", sfx: { 1: "horn" }, render: (s) => s === 0 ? (
+    <>
+      <Big size={11.5}>Who never shuts up?</Big>
+      <Body size={4.8}>You covered {num(D.totals.km)} km and sent {num(D.totals.messages)} messages in the group chat. Who sent the most?</Body>
+      <Pick />
+    </>
+  ) : (
     <>
       <Big size={11}>The real leaderboard</Big>
       <Body size={4.5} mt={2.5}>You covered {num(D.totals.km)} km and sent {num(D.totals.messages)} messages.</Body>
       <Bars rows={[...D.table].sort((a, b) => b.messages - a.messages).map((r) => ({ name: r.name as Name, v: r.messages }))} color={THEMES.cream.ac} ink={THEMES.cream.fg} />
-      {s > 0 && <Body size={4.6}>Phil: {num(man("Philippe").messages)} messages, {num(Math.round(man("Philippe").pts))} points. Jamal scored nine points per message. Efficiency king.</Body>}
+      {s === 1 && <Results answer="Philippe" />}
+      {s > 1 && <Body size={4.6}>Phil: {num(man("Philippe").messages)} messages, {num(Math.round(man("Philippe").pts))} points. Jamal scored nine points per message. Efficiency king.</Body>}
     </>
   ) },
   { id: "crew", chapter: "The finish", theme: "sky", bg: "topo", render: () => (

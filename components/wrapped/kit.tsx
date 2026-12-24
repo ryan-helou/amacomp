@@ -41,6 +41,12 @@ export const Cast = createContext<{ athletes: Athlete[]; loadouts: Record<string
 });
 /** Shows the current slide's next step without a sound of its own. */
 export const Reveal = createContext<() => void>(() => {});
+/** How long a vote stays open. Ryan can close it sooner. */
+export const VOTE_MS = 20_000;
+/** This slide's vote while everybody watches together. Off when alone. */
+export const Ballot = createContext<{ on: boolean; me: string | null; votes: Record<string, string>; total: number; score: string; cast: (n: Name) => void }>({
+  on: false, me: null, votes: {}, total: 0, score: "", cast: () => {},
+});
 export const Play = createContext<(s: Sfx) => void>(() => {});
 
 export function Face({ name, size, style }: { name: Name; size: number; style?: CSSProperties }) {
