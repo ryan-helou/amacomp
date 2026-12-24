@@ -1,0 +1,522 @@
+{
+ "from": "2026-10-05",
+ "to": "2026-12-06",
+ "days": 63,
+ "activeDays": 63,
+ "totals": {
+  "sessions": 428,
+  "points": 7783,
+  "minutes": 15187,
+  "km": 3853,
+  "climb": 9948,
+  "sets": 540,
+  "swims": 26,
+  "rides": 166,
+  "runs": 143,
+  "gyms": 93,
+  "whoosh": 80,
+  "whooshClimb": 3582,
+  "messages": 3904
+ },
+ "table": [
+  {
+   "id": "ms6qco5hsn45tv0f",
+   "name": "Dav",
+   "pts": 1288.1,
+   "sessions": 59,
+   "swim": 1,
+   "bike": 427.8,
+   "run": 184.6,
+   "sets": 44,
+   "minutes": 2293,
+   "climb": 1696,
+   "days": 46,
+   "streak": 12,
+   "night": 11,
+   "defaults": 27,
+   "bible": 31,
+   "messages": 976,
+   "weeks": [
+    189.9,
+    103.9,
+    184.2,
+    102.5,
+    132.7,
+    181.7,
+    158.7,
+    157.1,
+    77.4
+   ]
+  },
+  {
+   "id": "ms6kd8rjcdqhplps",
+   "name": "Philippe",
+   "pts": 1128.4,
+   "sessions": 57,
+   "swim": 11.6,
+   "bike": 559.9,
+   "run": 67.1,
+   "sets": 24,
+   "minutes": 2132,
+   "climb": 1452,
+   "days": 42,
+   "streak": 8,
+   "night": 4,
+   "defaults": 32,
+   "bible": 19,
+   "messages": 1078,
+   "weeks": [
+    183.4,
+    107.5,
+    155.4,
+    192.8,
+    101,
+    127.1,
+    110,
+    151.2,
+    0
+   ]
+  },
+  {
+   "id": "ms6iydr0mqm3gokj",
+   "name": "Ryan",
+   "pts": 1090.2,
+   "sessions": 65,
+   "swim": 5.2,
+   "bike": 408.5,
+   "run": 106.4,
+   "sets": 80,
+   "minutes": 2448,
+   "climb": 773,
+   "days": 44,
+   "streak": 15,
+   "night": 6,
+   "defaults": 11,
+   "bible": 25,
+   "messages": 553,
+   "weeks": [
+    100.9,
+    101.5,
+    100.6,
+    180.4,
+    146.7,
+    100.1,
+    105.6,
+    140.3,
+    114.1
+   ]
+  },
+  {
+   "id": "ms6qamzfg0jqij2h",
+   "name": "Jona",
+   "pts": 990,
+   "sessions": 38,
+   "swim": 4.8,
+   "bike": 724.5,
+   "run": 23.9,
+   "sets": 3,
+   "minutes": 1921,
+   "climb": 2574,
+   "days": 21,
+   "streak": 3,
+   "night": 15,
+   "defaults": 12,
+   "bible": 14,
+   "messages": 163,
+   "weeks": [
+    124.6,
+    123.8,
+    110,
+    107,
+    100.1,
+    3,
+    0,
+    100.7,
+    320.8
+   ]
+  },
+  {
+   "id": "ms6u5rie4lt3vuzr",
+   "name": "Alberto",
+   "pts": 932.9,
+   "sessions": 53,
+   "swim": 4.4,
+   "bike": 14.7,
+   "run": 145.5,
+   "sets": 173,
+   "minutes": 1680,
+   "climb": 421,
+   "days": 31,
+   "streak": 4,
+   "night": 5,
+   "defaults": 22,
+   "bible": 14,
+   "messages": 456,
+   "weeks": [
+    120.5,
+    107.4,
+    100.3,
+    100.8,
+    100.8,
+    102.5,
+    100.2,
+    100.3,
+    100.1
+   ]
+  },
+  {
+   "id": "muun1oek9rfqxdl8",
+   "name": "Jamal",
+   "pts": 909.5,
+   "sessions": 63,
+   "swim": 0,
+   "bike": 286.1,
+   "run": 123.8,
+   "sets": 41,
+   "minutes": 1968,
+   "climb": 1541,
+   "days": 33,
+   "streak": 6,
+   "night": 3,
+   "defaults": 32,
+   "bible": 13,
+   "messages": 102,
+   "weeks": [
+    104.8,
+    100.4,
+    123.9,
+    133.4,
+    121.7,
+    101.6,
+    164,
+    0,
+    59.8
+   ]
+  },
+  {
+   "id": "mut6bmnqr1qiq7x2",
+   "name": "George",
+   "pts": 877.7,
+   "sessions": 56,
+   "swim": 0,
+   "bike": 624.6,
+   "run": 40.2,
+   "sets": 37,
+   "minutes": 2337,
+   "climb": 1277,
+   "days": 36,
+   "streak": 5,
+   "night": 10,
+   "defaults": 4,
+   "bible": 22,
+   "messages": 458,
+   "weeks": [
+    100.6,
+    101,
+    100.4,
+    102.6,
+    102.6,
+    100.5,
+    100.8,
+    101.4,
+    67.8
+   ]
+  },
+  {
+   "id": "mseou5gz8yoi8wuq",
+   "name": "Jonah",
+   "pts": 566.1,
+   "sessions": 37,
+   "swim": 0,
+   "bike": 7.4,
+   "run": 81.4,
+   "sets": 138,
+   "minutes": 407,
+   "climb": 214,
+   "days": 30,
+   "streak": 6,
+   "night": 1,
+   "defaults": 7,
+   "bible": 13,
+   "messages": 118,
+   "weeks": [
+    143.6,
+    25,
+    20,
+    40.9,
+    43.3,
+    50.6,
+    78,
+    66.1,
+    98.6
+   ]
+  }
+ ],
+ "race": [
+  {
+   "day": "2026-10-11",
+   "pts": {
+    "Alberto": 120.5,
+    "Dav": 189.9,
+    "George": 100.6,
+    "Jamal": 104.8,
+    "Jona": 124.6,
+    "Jonah": 143.6,
+    "Philippe": 183.4,
+    "Ryan": 100.9
+   }
+  },
+  {
+   "day": "2026-10-18",
+   "pts": {
+    "Alberto": 227.9,
+    "Dav": 293.9,
+    "George": 201.6,
+    "Jamal": 205.1,
+    "Jona": 248.4,
+    "Jonah": 168.6,
+    "Philippe": 290.9,
+    "Ryan": 202.4
+   }
+  },
+  {
+   "day": "2026-10-25",
+   "pts": {
+    "Alberto": 328.2,
+    "Dav": 478,
+    "George": 301.9,
+    "Jamal": 329,
+    "Jona": 358.4,
+    "Jonah": 188.6,
+    "Philippe": 446.2,
+    "Ryan": 303
+   }
+  },
+  {
+   "day": "2026-11-01",
+   "pts": {
+    "Alberto": 429,
+    "Dav": 580.5,
+    "George": 404.6,
+    "Jamal": 462.4,
+    "Jona": 465.4,
+    "Jonah": 229.5,
+    "Philippe": 639.1,
+    "Ryan": 483.4
+   }
+  },
+  {
+   "day": "2026-11-08",
+   "pts": {
+    "Alberto": 529.7,
+    "Dav": 713.2,
+    "George": 507.1,
+    "Jamal": 584.2,
+    "Jona": 565.5,
+    "Jonah": 272.7,
+    "Philippe": 740.1,
+    "Ryan": 630.1
+   }
+  },
+  {
+   "day": "2026-11-15",
+   "pts": {
+    "Alberto": 632.3,
+    "Dav": 894.9,
+    "George": 607.6,
+    "Jamal": 685.8,
+    "Jona": 568.5,
+    "Jonah": 323.4,
+    "Philippe": 867.2,
+    "Ryan": 730.2
+   }
+  },
+  {
+   "day": "2026-11-22",
+   "pts": {
+    "Alberto": 732.5,
+    "Dav": 1053.6,
+    "George": 708.5,
+    "Jamal": 849.7,
+    "Jona": 568.5,
+    "Jonah": 401.4,
+    "Philippe": 977.2,
+    "Ryan": 835.8
+   }
+  },
+  {
+   "day": "2026-11-29",
+   "pts": {
+    "Alberto": 832.8,
+    "Dav": 1210.7,
+    "George": 809.9,
+    "Jamal": 849.7,
+    "Jona": 669.2,
+    "Jonah": 467.5,
+    "Philippe": 1128.4,
+    "Ryan": 976.1
+   }
+  },
+  {
+   "day": "2026-12-06",
+   "pts": {
+    "Alberto": 932.9,
+    "Dav": 1288.1,
+    "George": 877.7,
+    "Jamal": 909.5,
+    "Jona": 990,
+    "Jonah": 566.1,
+    "Philippe": 1128.4,
+    "Ryan": 1090.2
+   }
+  }
+ ],
+ "led": {
+  "Alberto": 4,
+  "Jamal": 1,
+  "Philippe": 24,
+  "Dav": 34
+ },
+ "swaps": [
+  {
+   "day": "2026-10-05",
+   "name": "Alberto"
+  },
+  {
+   "day": "2026-10-08",
+   "name": "Jamal"
+  },
+  {
+   "day": "2026-10-09",
+   "name": "Philippe"
+  },
+  {
+   "day": "2026-10-10",
+   "name": "Alberto"
+  },
+  {
+   "day": "2026-10-11",
+   "name": "Dav"
+  },
+  {
+   "day": "2026-10-15",
+   "name": "Philippe"
+  },
+  {
+   "day": "2026-10-17",
+   "name": "Dav"
+  },
+  {
+   "day": "2026-10-20",
+   "name": "Philippe"
+  },
+  {
+   "day": "2026-10-21",
+   "name": "Dav"
+  },
+  {
+   "day": "2026-10-22",
+   "name": "Philippe"
+  },
+  {
+   "day": "2026-10-24",
+   "name": "Dav"
+  },
+  {
+   "day": "2026-10-27",
+   "name": "Philippe"
+  },
+  {
+   "day": "2026-11-14",
+   "name": "Dav"
+  }
+ ],
+ "dow": [
+  {
+   "day": "Mon",
+   "pts": 830
+  },
+  {
+   "day": "Tue",
+   "pts": 632
+  },
+  {
+   "day": "Wed",
+   "pts": 743
+  },
+  {
+   "day": "Thu",
+   "pts": 906
+  },
+  {
+   "day": "Fri",
+   "pts": 998
+  },
+  {
+   "day": "Sat",
+   "pts": 1772
+  },
+  {
+   "day": "Sun",
+   "pts": 1902
+  }
+ ],
+ "hours": [
+  7,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  10,
+  16,
+  28,
+  24,
+  26,
+  25,
+  22,
+  19,
+  27,
+  26,
+  47,
+  24,
+  26,
+  31,
+  20,
+  22,
+  26
+ ],
+ "titles": [
+  {
+   "title": "Afternoon Run",
+   "plays": 21
+  },
+  {
+   "title": "Lunch Run",
+   "plays": 14
+  },
+  {
+   "title": "Morning Run",
+   "plays": 11
+  },
+  {
+   "title": "Afternoon Ride",
+   "plays": 9
+  },
+  {
+   "title": "Evening Run",
+   "plays": 9
+  }
+ ],
+ "topDay": {
+  "day": "2026-10-11",
+  "pts": 481.6
+ },
+ "topSession": {
+  "name": "Dav",
+  "title": "DNF 😔",
+  "pts": 134.4,
+  "km": 32.1
+ }
+}
