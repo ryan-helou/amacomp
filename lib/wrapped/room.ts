@@ -7,9 +7,9 @@
 import data from "./season2.json";
 
 export const NAMES: string[] = data.table.map((r) => r.name);
-/** Until the morning after the dinner the link waits for Ryan. After that it
- *  plays on its own, unless he has a show running. */
-export const SHOW_NIGHT_ENDS = Date.parse("2026-12-24T06:00:00-05:00");
+/** On the night of the dinner the link waited for Ryan. Since then it plays on
+ *  its own, unless he has a show running. */
+export const SHOW_NIGHT_ENDS = Date.parse("2026-12-23T23:00:00-05:00");
 export const LEAD_MS = 700;
 const IDLE_MS = 45 * 60_000; // a show nobody has moved in this long is over
 const GONE_MS = 12_000; // a phone not heard from in this long has left

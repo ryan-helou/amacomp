@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { addDays, logToday, parseDayKey, today, weekStart, type DayKey } from "@/lib/dates";
 import { fmtPoints, goalFor, standingsFor, standingsForRange } from "@/lib/scoring";
@@ -574,13 +573,6 @@ export function AppShell({
       )}
 
       <main className="flex-1 px-5 pb-36 pt-5">
-        {/* Admin only for now: Ryan plays it for the table, then shares the link. */}
-        {state.isAdmin && tab === "week" && (
-          <Link href="/wrapped" className="mb-5 flex items-center justify-between rounded-2xl px-5 py-4" style={{ background: "#ff4f14", color: "#1a0802" }}>
-            <span className="stamp text-xl">Season 2 Wrapped</span>
-            <span className="eyebrow">Play</span>
-          </Link>
-        )}
         {tab === "log" && !newShape && <LogTab league={league} refDay={refDay} logDay={logDay} />}
         {tab === "week" && <WeekTab league={league} refDay={refDay} logDay={logDay} />}
         {tab === "board" && <BoardTab state={state} refDay={refDay} />}
